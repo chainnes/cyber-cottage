@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Cyber Cottage is a 3D solarpunk simulation prototype. Build a living cottage with solar energy, rainwater, soil, and neighborly choices."
+    />
+    <title>Cyber Cottage</title>
+    <style>
+      html, body { margin: 0; background: #102117; color: #f3f7ef; }
+    </style>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b4332'/%3E%3Cpath d='M12 34 L32 16 L52 34 V50 H12 Z' fill='%23d8f3dc'/%3E%3Crect x='26' y='36' width='12' height='14' fill='%231b4332'/%3E%3Ccircle cx='46' cy='18' r='6' fill='%23f4d35e'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="Cyber Cottage 3D plot"></canvas>
+
+      <header class="hud" id="hud">
+        <div class="brand">
+          <p class="eyebrow">Chainnes Hollow</p>
+          <h1>Cyber Cottage</h1>
+        </div>
+        <div class="clock-block">
+          <p id="clock">Day 1 · 08:00</p>
+          <p id="weather">Sunny</p>
+        </div>
+        <ul class="resources" id="resources"></ul>
+      </header>
+
+      <aside class="panel story-panel" id="story-panel">
+        <p class="eyebrow" id="chapter-kicker">Chapter 1</p>
+        <h2 id="chapter-title">The Empty Plot</h2>
+        <p class="problem" id="chapter-problem"></p>
+        <p class="guide" id="chapter-guide"></p>
+        <ul class="objectives" id="objectives"></ul>
+        <p class="hint" id="chapter-hint"></p>
+      </aside>
+
+      <aside class="panel build-panel" id="build-panel">
+        <h2>Build & tend</h2>
+        <p class="muted">Starting stores are limited. Spend them as if tomorrow still needs a reserve.</p>
+        <div class="build-list" id="build-list"></div>
+        <button type="button" class="secondary" id="harvest-btn">Harvest woodlot (−1 energy)</button>
+      </aside>
+
+      <section class="guide-bar" id="guide-bar">
+        <div class="mobile-tabs" id="mobile-tabs">
+          <button type="button" id="toggle-story">Story</button>
+          <button type="button" id="toggle-build">Build</button>
+        </div>
+        <div>
+          <p class="eyebrow">Guide · Mira</p>
+          <p id="status-line">Welcome to the plot. Read the chapter card, then raise a cottage frame.</p>
+        </div>
+        <div class="controls">
+          <button type="button" id="pause-btn">Resume</button>
+          <button type="button" class="secondary" id="speed-btn">Speed 1x</button>
+          <button type="button" class="secondary" id="save-btn">Save</button>
+          <button type="button" class="secondary" id="load-btn">Load</button>
+          <button type="button" class="secondary" id="reset-btn">New game</button>
+        </div>
+      </section>
+
+      <ul class="log" id="log" aria-live="polite"></ul>
+
+      <div class="modal hidden" id="intro-modal" role="dialog" aria-labelledby="intro-title">
+        <div class="modal-card">
+          <p class="eyebrow">A solarpunk building sim</p>
+          <h2 id="intro-title">Build a Cyber Cottage from scratch</h2>
+          <p>
+            You arrive in Chainnes Hollow with a thin kit of solar energy, rainwater, compost soil, and timber.
+            Mira will walk you through ecological problems. Neighbors will visit. Wise use matters more than speed.
+          </p>
+          <ul>
+            <li>Drag to orbit the plot. Scroll or pinch to zoom.</li>
+            <li>Build modules from the right-hand list, or click a glowing plot marker.</li>
+            <li>Time flows while the game is running. Pause whenever you need to think.</li>
+            <li>Progress saves in this browser. WebXR is available on compatible headsets.</li>
+          </ul>
+          <button type="button" id="start-btn">Begin with Mira</button>
+        </div>
+      </div>
+
+      <div class="modal hidden" id="neighbor-modal" role="dialog" aria-labelledby="neighbor-title">
+        <div class="modal-card">
+          <p class="eyebrow" id="neighbor-role">Neighbor</p>
+          <h2 id="neighbor-title">A visitor is waiting</h2>
+          <p id="neighbor-greeting"></p>
+          <div class="choice-list" id="neighbor-choices"></div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
